@@ -83,7 +83,7 @@ fun OsmMap(
     ownerId: String,
     /** Incrémenté à chaque appui sur le bouton « recentrer sur ma position ». */
     recenterRequest: Int,
-    /** Mode Entretien : couleur imposée par cache (urgence), à la place de la couleur du type. */
+    /** Mode Maintenance : couleur imposée par cache (urgence), à la place de la couleur du type. */
     colorOverride: Map<String, Int> = emptyMap(),
     onMapTap: (GeoPoint) -> Unit,
     onPointTap: (CachePoint) -> Unit,

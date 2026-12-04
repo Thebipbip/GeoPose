@@ -76,12 +76,12 @@ fun SideMenu(
             }
 
             HorizontalDivider(Modifier.padding(vertical = 12.dp))
-            SectionTitle("Entretien")
-            SwitchRow("Mode Entretien", settings.maintenanceMode) { settings.maintenanceMode = it }
-            MenuItem("Tournée d'entretien", onMaintenanceList)
+            SectionTitle("Maintenance")
+            SwitchRow("Mode Maintenance", settings.maintenanceMode) { settings.maintenanceMode = it }
+            MenuItem("Tournée de maintenance", onMaintenanceList)
             MenuItem("Imprimer des logbooks", onLogbooks)
             Text(
-                "En mode Entretien, la carte ne montre que tes caches à suivre : vert à jour, orange visite conseillée (6 mois), rouge à entretenir (problème signalé ou plus d'un an).",
+                "En mode Maintenance, la carte ne montre que tes caches à suivre : vert à jour, orange visite conseillée (6 mois), rouge à entretenir (problème signalé ou plus d'un an).",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),

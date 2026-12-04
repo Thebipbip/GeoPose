@@ -254,7 +254,7 @@ fun VisitDialog(
     }
 }
 
-/** Carnet d'entretien d'une cache : toutes les visites, la plus récente en premier. */
+/** Carnet de maintenance d'une cache : toutes les visites, la plus récente en premier. */
 @Composable
 fun VisitHistoryDialog(
     cache: Cache,
@@ -265,7 +265,7 @@ fun VisitHistoryDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Carnet d'entretien — ${cache.name}") },
+        title = { Text("Carnet de maintenance — ${cache.name}") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Posée le ${fmtDate(cache.createdAt)}", style = MaterialTheme.typography.bodySmall)
@@ -299,7 +299,7 @@ private fun Thumbs(store: PhotoStore, names: List<String>) {
     }
 }
 
-/** Tournée d'entretien : mes caches, de la plus urgente à la plus récente. */
+/** Tournée de maintenance : mes caches, de la plus urgente à la plus récente. */
 @Composable
 fun MaintenanceListDialog(
     caches: List<Cache>,
@@ -310,7 +310,7 @@ fun MaintenanceListDialog(
     val sorted = caches.sortedWith(compareBy<Cache> { it.urgency().ordinal }.thenBy { it.lastServiceDate })
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Tournée d'entretien") },
+        title = { Text("Tournée de maintenance") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()).heightIn(max = 480.dp)) {
                 if (sorted.isEmpty()) Text("Aucune cache à suivre. Les caches posées, publiées ou à entretenir apparaissent ici (et tes caches publiées importées avec ton ID propriétaire).")

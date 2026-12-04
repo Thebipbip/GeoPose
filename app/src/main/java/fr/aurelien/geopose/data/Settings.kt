@@ -54,7 +54,7 @@ class Settings(context: Context) {
         get() = _ownerId.value
         set(v) { _ownerId.value = v; prefs.edit().putString("ownerId", v).apply() }
 
-    /** Mode Entretien : la carte ne montre que mes caches à suivre, colorées selon l'urgence. */
+    /** Mode Maintenance : la carte ne montre que mes caches à suivre, colorées selon l'urgence. */
     private val _maintenanceMode = mutableStateOf(prefs.getBoolean("maintenanceMode", false))
     var maintenanceMode: Boolean
         get() = _maintenanceMode.value

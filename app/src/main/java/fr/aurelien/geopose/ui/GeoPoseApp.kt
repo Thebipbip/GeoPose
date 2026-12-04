@@ -256,7 +256,7 @@ fun GeoPoseApp(repo: CacheRepository, settings: Settings, offlineMaps: OfflineMa
     val visiblePoints = allPoints.filter { p ->
         when {
             p.cache.id == opened?.cacheId -> true
-            // Mode Entretien : seulement mes caches à suivre.
+            // Mode Maintenance : seulement mes caches à suivre.
             maintenance -> p.cache.isMaintainable(settings.ownerId)
             p.cache.imported -> settings.showImported
             else -> p.cache.status !in settings.hiddenStatuses
@@ -407,7 +407,7 @@ fun GeoPoseApp(repo: CacheRepository, settings: Settings, offlineMaps: OfflineMa
                 modifier = Modifier.safeDrawingPadding().padding(12.dp).align(Alignment.TopStart),
             ) { Text("☰", style = MaterialTheme.typography.titleLarge) }
 
-            // Bandeau du mode Entretien (en haut au centre) : touche pour quitter.
+            // Bandeau du mode Maintenance (en haut au centre) : touche pour quitter.
             if (maintenance) {
                 Card(
                     onClick = { settings.maintenanceMode = false },
@@ -416,7 +416,7 @@ fun GeoPoseApp(repo: CacheRepository, settings: Settings, offlineMaps: OfflineMa
                     elevation = CardDefaults.cardElevation(4.dp),
                 ) {
                     Text(
-                        "🔧 Mode Entretien  ✕", fontWeight = FontWeight.Bold,
+                        "🔧 Mode Maintenance  ✕", fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
                     )
                 }
@@ -501,7 +501,7 @@ fun GeoPoseApp(repo: CacheRepository, settings: Settings, offlineMaps: OfflineMa
                     )
                     maintenance -> ExtendedFloatingActionButton(onClick = { showMaintenanceList = true }) {
                         val todo = maintainable.count { it.urgency() != Urgency.OK }
-                        Text("🔧 Tournée d'entretien" + if (todo > 0) " ($todo à visiter)" else "")
+                        Text("🔧 Tournée de maintenance" + if (todo > 0) " ($todo à visiter)" else "")
                     }
                     else -> ExtendedFloatingActionButton(onClick = {
                         if (hasLocation) showGps = true else permLauncher.launch(locationPerms)
@@ -1038,7 +1038,7 @@ private fun CachePanel(
 
             if (showMaintenance) {
                 HorizontalDivider(Modifier.padding(vertical = 10.dp))
-                Text("Entretien", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                Text("Maintenance", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 MaintenanceSummary(cache, onAddVisit, onVisitHistory, onLogbook)
             }
 

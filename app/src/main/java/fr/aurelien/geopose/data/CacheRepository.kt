@@ -98,7 +98,7 @@ data class Cache(
     val placedBy: String = "",
     /** Attributs geocaching.com (ex. « accessible en fauteuil », « pas de chiens »). */
     val attributes: List<CacheAttribute> = emptyList(),
-    /** Carnet d'entretien : visites du propriétaire. */
+    /** Carnet de maintenance : visites du propriétaire. */
     val visits: List<Visit> = emptyList(),
 ) {
     /** Toutes les photos : cachette + visites d'entretien. */
@@ -189,7 +189,7 @@ class CacheRepository(context: Context, private val photos: PhotoStore) {
             }
             when {
                 i < 0 -> { caches.add(n); added++ }
-                // Le carnet d'entretien (mes caches publiées) est conservé lors de la mise à jour.
+                // Le carnet de maintenance (mes caches publiées) est conservé lors de la mise à jour.
                 caches[i].imported -> { caches[i] = n.copy(id = caches[i].id, visits = caches[i].visits); updated++ }
             }
         }

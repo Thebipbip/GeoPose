@@ -493,8 +493,8 @@ def build():
               [circle_icon(GREEN, stroke=OWNED, width=2.2), "Ma cache <b>publiée</b> retrouvée dans un GPX (ID propriétaire) : contour <b>doré épais</b>."],
               [circle_icon(ORANGE, width=2.2), "Cache <b>actuellement ouverte</b> : contour épais."],
           ], [22 * mm, 148 * mm])]
-    s += [P("Mode Entretien", h2),
-          P("En mode Entretien, vos caches prennent la couleur de leur urgence : vert à jour, orange visite conseillée, "
+    s += [P("Mode Maintenance", h2),
+          P("En mode Maintenance, vos caches prennent la couleur de leur urgence : vert à jour, orange visite conseillée, "
             "rouge à entretenir (voir chapitre 9).")]
     s += [P("Autres symboles", h2),
           table([
@@ -650,14 +650,14 @@ def build():
               ["Archivée", "La cache est retirée ; elle apparaît estompée ou grise sur la carte."],
           ], [38 * mm, 132 * mm])]
 
-    # 9. Entretien
-    s += [PageBreak(), P("9. Entretien et logbooks", h1),
-          P("Une fois vos caches posées, GeoPose devient votre carnet d'entretien : chaque visite est notée, "
+    # 9. Maintenance
+    s += [PageBreak(), P("9. Maintenance et logbooks", h1),
+          P("Une fois vos caches posées, GeoPose devient votre carnet de maintenance : chaque visite est notée, "
             "la carte montre les caches à visiter en priorité et l'appli imprime les logbooks de remplacement. "
-            "L'entretien concerne vos caches créées dans l'appli et vos caches publiées importées à votre ID propriétaire.")]
+            "La maintenance concerne vos caches créées dans l'appli et vos caches publiées importées à votre ID propriétaire.")]
     s += [P("Noter une visite", h2)]
     s += steps([
-        "Ouvrez la fiche de la cache et touchez <b>+ Visite</b> (rubrique <i>Entretien</i>).",
+        "Ouvrez la fiche de la cache et touchez <b>+ Visite</b> (rubrique <i>Maintenance</i>).",
         "Vérifiez la <b>date</b> (aujourd'hui par défaut) et cochez ce qui a été fait : contrôle, logbook remplacé, "
         "réparation, contenant remplacé, cache replacée, nettoyage.",
         "Indiquez l'<b>état du contenant</b> et du <b>logbook</b> trouvés en arrivant, ajoutez des notes et des photos.",
@@ -667,16 +667,16 @@ def build():
             "fait passer la cache <b>À entretenir</b>. Une visite qui règle le problème la remet <b>Publiée</b> "
             "(ou <b>Posée</b> sans code GC). Le bouton <b>Carnet</b> affiche l'historique ; touchez une visite pour la modifier "
             "ou la supprimer.")]
-    s += [P("Mode Entretien", h2),
-          P("Activez-le dans le menu (rubrique <i>Entretien</i>). La carte n'affiche plus que vos caches à suivre, "
-            "colorées selon l'urgence ; un bandeau « Mode Entretien » en haut permet d'en sortir."),
+    s += [P("Mode Maintenance", h2),
+          P("Activez-le dans le menu (rubrique <i>Maintenance</i>). La carte n'affiche plus que vos caches à suivre, "
+            "colorées selon l'urgence ; un bandeau « Mode Maintenance » en haut permet d'en sortir."),
           table([
               ["Couleur", "Signification"],
               [pin_icon(HexColor("#2E7D32"), mine=True), "<b>À jour</b> : dernière visite (ou pose) il y a moins de 6 mois."],
               [pin_icon(HexColor("#F57C00"), mine=True), "<b>Visite conseillée</b> : plus de 6 mois sans visite."],
               [pin_icon(HexColor("#D32F2F"), mine=True), "<b>À entretenir</b> : problème signalé, statut « À entretenir » ou plus d'un an sans visite."],
           ], [22 * mm, 148 * mm]),
-          P("Le bouton du bas <b>Tournée d'entretien</b> liste vos caches de la plus urgente à la plus récente : "
+          P("Le bouton du bas <b>Tournée de maintenance</b> liste vos caches de la plus urgente à la plus récente : "
             "touchez-en une pour la retrouver sur la carte.")]
     s += [P("Logbooks papier", h2),
           P("Touchez <b>Logbook papier</b> dans la fiche d'une cache, <b>Imprimer des logbooks</b> dans le menu, "
@@ -712,8 +712,8 @@ def build():
     s += [P("Envoyer mes caches en PDF", h2),
           P("Cochez les caches à inclure, choisissez d'<b>inclure toutes les photos</b> ou non, puis "
             "<b>Créer et envoyer</b> : le PDF se partage par mail, WhatsApp, etc.")]
-    s += [P("Entretien", h2),
-          P("Interrupteur <b>Mode Entretien</b>, <b>Tournée d'entretien</b> et <b>Imprimer des logbooks</b> (voir chapitre 9).")]
+    s += [P("Maintenance", h2),
+          P("Interrupteur <b>Mode Maintenance</b>, <b>Tournée de maintenance</b> et <b>Imprimer des logbooks</b> (voir chapitre 9).")]
     s += [P("Mon compte geocaching.com", h2),
           P("Saisissez votre pseudo ou votre ID de propriétaire. Vos caches publiées présentes dans un GPX importé "
             "sont alors reconnues : épingle en pointillés, cercle doré et mention ★ dans la fiche.")]

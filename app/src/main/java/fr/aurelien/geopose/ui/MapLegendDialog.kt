@@ -79,7 +79,7 @@ fun MapLegendDialog(onDismiss: () -> Unit) {
                 LegendItem({ LegendCircle(tradi, stroke = Color(MapColors.OWNED), thick = true) }, "Ma cache publiée (ID propriétaire) : contour doré")
                 LegendItem({ LegendCircle(multi, thick = true) }, "Cache ouverte : contour épais")
 
-                LegendSection("Mode Entretien (couleur de mes caches)")
+                LegendSection("Mode Maintenance (couleur de mes caches)")
                 fr.aurelien.geopose.data.Urgency.entries.forEach { u ->
                     LegendItem({ LegendPin(u.color, dashed = true) }, when (u) {
                         fr.aurelien.geopose.data.Urgency.OK -> "À jour (visite de moins de 6 mois)"

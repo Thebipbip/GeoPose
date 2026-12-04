@@ -121,11 +121,36 @@ private val HEAVY: Typeface =
 private val SEMI: Typeface =
     if (Build.VERSION.SDK_INT >= 28) Typeface.create(Typeface.SANS_SERIF, 600, false) else Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
 
+/*
+ * Le repère est en mm : une police de 7 pt y mesure ~2,5 unités. À cette taille, Android arrondit
+ * l'avance de chaque glyphe et les lettres se chevauchent. Tout texte est donc mesuré et dessiné
+ * [TS] fois plus grand, puis réduit d'autant.
+ */
+private const val TS = 20f
+
+private inline fun <R> Paint.big(block: Paint.() -> R): R {
+    val s = textSize
+    textSize = s * TS
+    try { return block() } finally { textSize = s }
+}
+
+private fun Paint.width(t: String): Float = big { measureText(t) } / TS
+private fun Paint.breakAt(t: String, maxW: Float): Int = big { breakText(t, true, maxW * TS, null) }
+private fun Paint.asc(): Float = big { fontMetrics.ascent } / TS
+private fun Paint.desc(): Float = big { fontMetrics.descent } / TS
+
+private fun Canvas.text(s: String, x: Float, y: Float, p: Paint) {
+    save()
+    scale(1f / TS, 1f / TS)
+    p.big { drawText(s, x * TS, y * TS, this) }
+    restore()
+}
+
 /** Pinceau de texte ; [pt] = taille en points typographiques. */
 private fun pen(
     pt: Float, color: Int = INK, bold: Boolean = false, heavy: Boolean = false, semi: Boolean = false,
     mono: Boolean = false, italic: Boolean = false, spacing: Float = 0f,
-) = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+) = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG).apply {
     textSize = pt * PT
     this.color = color
     letterSpacing = spacing
@@ -149,7 +174,7 @@ private fun stroke(color: Int, width: Float, dash: FloatArray? = null) = Paint(P
 
 /** Réduit la taille du texte pour qu'il tienne sur une ligne de largeur [maxW]. */
 private fun Paint.fit(text: String, maxW: Float): Paint {
-    val w = measureText(text)
+    val w = width(text)
     if (w > maxW && w > 0) textSize *= maxW / w
     return this
 }
@@ -160,12 +185,12 @@ private fun wrap(text: String, p: Paint, maxW: Float): List<String> = text.split
     var line = ""
     para.split(' ').filter { it.isNotEmpty() }.forEach { word ->
         val tryLine = if (line.isEmpty()) word else "$line $word"
-        if (p.measureText(tryLine) <= maxW) line = tryLine
+        if (p.width(tryLine) <= maxW) line = tryLine
         else {
             if (line.isNotEmpty()) out += line
             var rest = word
-            while (p.measureText(rest) > maxW) {
-                val n = p.breakText(rest, true, maxW, null).coerceAtLeast(1)
+            while (p.width(rest) > maxW) {
+                val n = p.breakAt(rest, maxW).coerceAtLeast(1)
                 out += rest.substring(0, n); rest = rest.substring(n)
             }
             line = rest
@@ -184,10 +209,10 @@ private fun block(c: Canvas?, text: String, p: Paint, x: Float, top: Float, w: F
     val step = p.textSize * lh
     if (c != null) {
         p.textAlign = if (center) Paint.Align.CENTER else Paint.Align.LEFT
-        val fm = p.fontMetrics
-        val pad = (step - (fm.descent - fm.ascent)) / 2
+        val asc = p.asc()
+        val pad = (step - (p.desc() - asc)) / 2
         lines.forEachIndexed { i, s ->
-            c.drawText(s, if (center) x + w / 2 else x, top + i * step + pad - fm.ascent, p)
+            c.text(s, if (center) x + w / 2 else x, top + i * step + pad - asc, p)
         }
     }
     return lines.size * step
@@ -343,7 +368,7 @@ private fun cover(c: Canvas, d: LogbookInfo, o: LogbookOptions, x: Float, y: Flo
         add(d.name, pen(13f, heavy = true))
         if (d.gc.isNotBlank()) {
             val p = pen(12f, WHITE, bold = true, mono = true)
-            val tw = p.measureText(d.gc) + 6f
+            val tw = p.width(d.gc) + 6f
             val th = p.textSize * 1.15f + 2f
             cc?.drawRoundRect(RectF(x + (w - tw) / 2, yy, x + (w + tw) / 2, yy + th), 1f, 1f, fill(INK))
             block(cc, d.gc, p, ix, yy + 1f, iw, lh = 1.15f)
@@ -492,9 +517,9 @@ private fun sheetPages(d: LogbookInfo, o: LogbookOptions): List<(Canvas) -> Unit
             block(c, "LOGBOOK", tag, x0, y + headH - leftH, leftW, center = false)
             block(c, d.name, name, x0, y + headH - nameH, leftW, center = false, lh = 1.1f)
             gc.textAlign = Paint.Align.RIGHT
-            if (d.gc.isNotBlank()) c.drawText(d.gc, x0 + w, y + headH - meta.textSize * 1.2f - gc.descent(), gc)
+            if (d.gc.isNotBlank()) c.text(d.gc, x0 + w, y + headH - meta.textSize * 1.2f - gc.desc(), gc)
             meta.textAlign = Paint.Align.RIGHT
-            c.drawText(metaText, x0 + w, y + headH - meta.descent(), meta)
+            c.text(metaText, x0 + w, y + headH - meta.desc(), meta)
             y += headH + 2.5f
             c.drawLine(x0, y + 0.3f, x0 + w, y + 0.3f, stroke(INK, 0.6f))
             y += 0.6f + 3f
@@ -539,7 +564,7 @@ private fun sheetPages(d: LogbookInfo, o: LogbookOptions): List<(Canvas) -> Unit
             var cx = x0
             headers.forEachIndexed { i, s ->
                 th.textAlign = if (i == 0) Paint.Align.CENTER else Paint.Align.LEFT
-                c.drawText(s, if (i == 0) cx + cols[i] / 2 else cx + 2f, y + 1.5f - th.fontMetrics.ascent, th)
+                c.text(s, if (i == 0) cx + cols[i] / 2 else cx + 2f, y + 1.5f - th.asc(), th)
                 cx += cols[i]
             }
             y += thH
@@ -551,7 +576,7 @@ private fun sheetPages(d: LogbookInfo, o: LogbookOptions): List<(Canvas) -> Unit
             for (r in 1..rows) {
                 val by = tableTop + r * rowH
                 c.drawLine(x0, by, x0 + w, by, rule)
-                c.drawText((startNo + r).toString(), x0 + numW / 2, by - rowH / 2 + num.textSize * 0.35f, num)
+                c.text((startNo + r).toString(), x0 + numW / 2, by - rowH / 2 + num.textSize * 0.35f, num)
             }
             var sx = x0
             cols.dropLast(1).forEach { cw -> sx += cw; c.drawLine(sx, tableTop, sx, tableTop + rows * rowH, sep) }

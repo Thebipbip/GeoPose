@@ -27,7 +27,7 @@ enum class LogbookState(val label: String, val problem: Boolean) {
     WET("Humide / abîmé", true),
 }
 
-/** Une visite d'entretien d'une cache (carnet d'entretien du propriétaire). */
+/** Une visite d'entretien d'une cache (carnet de maintenance du propriétaire). */
 data class Visit(
     val id: String = UUID.randomUUID().toString(),
     val date: Long = System.currentTimeMillis(),
