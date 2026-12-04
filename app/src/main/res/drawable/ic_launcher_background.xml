@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fond : forêt verte avec courbes de niveau façon carte topo. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M0,0h108v108h-108z" />
+    <path
+        android:strokeColor="#43A047"
+        android:strokeWidth="1.6"
+        android:fillColor="#00000000"
+        android:pathData="M-4,22 C18,10 36,30 58,20 C78,11 92,24 112,16" />
+    <path
+        android:strokeColor="#43A047"
+        android:strokeWidth="1.6"
+        android:fillColor="#00000000"
+        android:pathData="M-4,38 C20,28 34,46 60,36 C80,28 94,40 112,32" />
+    <path
+        android:strokeColor="#388E3C"
+        android:strokeWidth="1.6"
+        android:fillColor="#00000000"
+        android:pathData="M-4,88 C16,80 34,96 56,88 C78,80 92,94 112,86" />
+    <path
+        android:strokeColor="#388E3C"
+        android:strokeWidth="1.6"
+        android:fillColor="#00000000"
+        android:pathData="M-4,102 C18,94 36,110 58,102 C80,94 94,106 112,100" />
+</vector>

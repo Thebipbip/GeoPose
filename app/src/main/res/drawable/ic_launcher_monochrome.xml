@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Version monochrome (icônes à thème Android 13+) : boîte découpée dans l'épingle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2"
+        android:fillColor="#00000000"
+        android:pathData="M32,72 a22,7 0 1,0 44,0 a22,7 0 1,0 -44,0 z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M54,72 C50,64 38,56 38,44 A16,16 0 1,1 70,44 C70,56 58,64 54,72 Z
+            M45,37.5 h18 v3.5 h-18 z
+            M46,42.2 h16 v9.8 h-16 z" />
+</vector>

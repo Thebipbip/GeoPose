@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Premier plan : épingle orange contenant une boîte de cache, posée sur sa zone de 161 m. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Zone de 161 m au sol -->
+    <path
+        android:fillColor="#33FFFFFF"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:pathData="M32,72 a22,7 0 1,0 44,0 a22,7 0 1,0 -44,0 z" />
+    <!-- Ombre de l'épingle -->
+    <path
+        android:fillColor="#40000000"
+        android:pathData="M55.5,73.5 C51.5,65.5 39.5,57.5 39.5,45.5 A16,16 0 1,1 71.5,45.5 C71.5,57.5 59.5,65.5 55.5,73.5 Z" />
+    <!-- Épingle -->
+    <path
+        android:fillColor="#FF8F00"
+        android:pathData="M54,72 C50,64 38,56 38,44 A16,16 0 1,1 70,44 C70,56 58,64 54,72 Z" />
+    <!-- Boîte de cache (couvercle, poignée, corps) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M45,37.5 h18 v3.5 h-18 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M51,37.5 v-2.5 h6 v2.5 h-1.5 v-1 h-3 v1 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M46,42.2 h16 v9.8 h-16 z" />
+    <!-- Fermoir -->
+    <path
+        android:fillColor="#FF8F00"
+        android:pathData="M52.5,43.6 h3 v3.4 h-3 z" />
+</vector>
