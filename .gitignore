@@ -15,4 +15,8 @@
 local.properties
 /.kotlin
 *.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
 .claude/settings.local.json
